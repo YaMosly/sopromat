@@ -1,0 +1,84 @@
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\setotherlanguage{english}
+\setmainfont{PT Serif}
+\setsansfont{PT Sans}
+\setmonofont{PT Mono}
+\newfontfamily\cyrillicfont{PT Serif}
+\newfontfamily\cyrillicfontsf{PT Sans}
+\newfontfamily\cyrillicfonttt{PT Mono}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[math-style=ISO,bold-style=ISO]{unicode-math}
+\setmathfont{TeX Gyre Pagella Math}
+\usepackage{icomma}
+
+\usepackage[a4paper,left=20mm,right=15mm,top=16mm,bottom=18mm]{geometry}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{gray}РПР «Расчёт балки на прочность и жёсткость». Вариант 001}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=*}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\linespread{1.06}
+
+\usepackage{xcolor}
+\definecolor{qcol}{HTML}{1F4E79}
+\definecolor{pcol}{HTML}{2E5E2E}
+\definecolor{acol}{HTML}{9B1C1C}
+\definecolor{fcol}{HTML}{3B3B8F}
+\definecolor{tcol}{HTML}{5A5A5A}
+\definecolor{Qc}{HTML}{1F6FB2}
+\definecolor{Mc}{HTML}{B4361F}
+\definecolor{vc}{HTML}{2E7D32}
+\definecolor{thc}{HTML}{7B3FA0}
+\usepackage[most]{tcolorbox}
+\tcbset{
+  base/.style={breakable,enhanced,arc=0pt,boxrule=0pt,frame hidden,left=7pt,right=4pt,top=3pt,bottom=3pt,
+    before skip=6pt,after skip=6pt,fonttitle=\sffamily\bfseries\small,attach title to upper,after title={.\ }},
+  bar/.style={base,colback=white,borderline west={1.6pt}{0pt}{#1}},
+  soft/.style={base,colback=#1}}
+\newtcolorbox{given}{soft=black!4,coltitle=pcol,title={Дано}}
+\newtcolorbox{remark}[1][Замечание]{bar=tcol!50,coltitle=tcol,title={#1}}
+\newtcolorbox{verify}[1][Проверка]{bar=pcol!60,coltitle=pcol,title={#1}}
+\newtcolorbox{keyf}[1][]{soft=fcol!5,coltitle=fcol,title={#1}}
+\newcommand{\answer}[1]{\par\smallskip
+  \begin{tcolorbox}[enhanced,breakable=false,frame hidden,colback=acol!5,arc=0pt,borderline west={1.6pt}{0pt}{acol},
+     left=7pt,right=5pt,top=3pt,bottom=3pt,before skip=4pt,after skip=8pt]{\sffamily\bfseries\color{acol}Итог:}\enspace #1\end{tcolorbox}}
+
+\usepackage{titlesec}
+\titleformat{\section}{\sffamily\bfseries\Large\color{qcol}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{qcol!85!black}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\usepackage{array,booktabs,tabularx,multirow}
+\renewcommand{\arraystretch}{1.25}
+\usepackage{graphicx,float,caption}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=4pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{5pt plus 2pt}\setlength{\belowdisplayskip}{5pt plus 2pt}}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathreplacing,positioning}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween}
+\pgfplotsset{compat=1.18}
+\tikzset{
+  force/.style={-{Stealth[length=3mm]},very thick,acol},
+  react/.style={-{Stealth[length=3mm]},very thick,fcol},
+  dim/.style={{Latex[length=2mm]}-{Latex[length=2mm]},thin},
+}
+\usepackage[hidelinks,unicode]{hyperref}
+\newcommand{\un}[1]{\,\text{#1}}
+\newcommand{\Mx}{M_{x}}
+\newcommand{\EI}{EI_{x}}
+\usepackage{newunicodechar}
+\newunicodechar{⁴}{\textsuperscript{4}}
+\newunicodechar{³}{\textsuperscript{3}}
+\newunicodechar{²}{\textsuperscript{2}}
