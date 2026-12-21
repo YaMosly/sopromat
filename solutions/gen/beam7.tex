@@ -1,0 +1,160 @@
+\problem{7}{Балка с двумя консолями}
+\given{$L=l$, $L_1=2l$, $L_2=3l$; $q_1=2q$, $q_2=3q$, $P_1=-4ql$, $P_2=2ql$, $M=4ql^2$.}
+\par Пара $M$ на левом конце действует по часовой стрелке.
+\head{Опорные реакции}
+\[\textstyle\sum M_A = R_B\cdot2 - 4 - 3\cdot2\cdot1 - 2\cdot5 = 0\;\Rightarrow\; R_B = 10\,ql;\]
+\[\textstyle\sum M_B = -R_A\cdot2 - 4 + 3\cdot2\cdot1 - 2\cdot3 = 0\;\Rightarrow\; R_A = -2\,ql.\]
+$A$~— левая опора ($x=1l$), $B$~— правая ($x=3l$).
+\chk $\sum Y = R_A + R_B - 8 = -2 + 10 - 8 = 0$.
+\head{Поперечные силы и изгибающие моменты}
+\begin{center}\small\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}c l l c c@{}}\toprule
+Участок & $Q_y(x)$, $ql$ & $M_x(x)$, $ql^2$ & $Q_y$ на концах & $M_x$ на концах\\\midrule
+$0\le x\le 1$ & $0$ & $4$ & $0;\ 0$ & $4;\ 4$\\
+$1\le x\le 3$ & $1 - 3 x$ & $- \frac{3 x^{2}}{2} + x + \frac{9}{2}$ & $-2;\ -8$ & $4;\ -6$\\
+$3\le x\le 6$ & $2$ & $2 x - 12$ & $2;\ 2$ & $-6;\ 0$\\
+\bottomrule\end{tabular}\end{center}
+\begin{figure}[H]\centering\def\U{2.0833}\begin{tikzpicture}
+\draw[line width=1.6pt] (0,0)--(12.500,0);
+\rollsup{2.083}
+\pinsup{6.250}
+\draw[cpl] (-0.420,0.25) arc (150:30:0.48);
+\node[acol,font=\small] at (0.000,1.5) {$M=4ql^2$};
+\draw[-{Stealth[length=1.8mm]},Mc] (2.083,0.600)--(2.083,0.04);
+\draw[-{Stealth[length=1.8mm]},Mc] (2.361,0.600)--(2.361,0.04);
+\draw[-{Stealth[length=1.8mm]},Mc] (2.639,0.600)--(2.639,0.04);
+\draw[-{Stealth[length=1.8mm]},Mc] (2.917,0.600)--(2.917,0.04);
+\draw[-{Stealth[length=1.8mm]},Mc] (3.194,0.600)--(3.194,0.04);
+\draw[-{Stealth[length=1.8mm]},Mc] (3.472,0.600)--(3.472,0.04);
+\draw[-{Stealth[length=1.8mm]},Mc] (3.750,0.600)--(3.750,0.04);
+\draw[-{Stealth[length=1.8mm]},Mc] (4.028,0.600)--(4.028,0.04);
+\draw[-{Stealth[length=1.8mm]},Mc] (4.306,0.600)--(4.306,0.04);
+\draw[-{Stealth[length=1.8mm]},Mc] (4.583,0.600)--(4.583,0.04);
+\draw[-{Stealth[length=1.8mm]},Mc] (4.861,0.600)--(4.861,0.04);
+\draw[-{Stealth[length=1.8mm]},Mc] (5.139,0.600)--(5.139,0.04);
+\draw[-{Stealth[length=1.8mm]},Mc] (5.417,0.600)--(5.417,0.04);
+\draw[-{Stealth[length=1.8mm]},Mc] (5.694,0.600)--(5.694,0.04);
+\draw[-{Stealth[length=1.8mm]},Mc] (5.972,0.600)--(5.972,0.04);
+\draw[-{Stealth[length=1.8mm]},Mc] (6.250,0.600)--(6.250,0.04);
+\draw[thick,Mc] (2.083,0.600)--(2.361,0.600)--(2.639,0.600)--(2.917,0.600)--(3.194,0.600)--(3.472,0.600)--(3.750,0.600)--(4.028,0.600)--(4.306,0.600)--(4.583,0.600)--(4.861,0.600)--(5.139,0.600)--(5.417,0.600)--(5.694,0.600)--(5.972,0.600)--(6.250,0.600);
+\node[Mc,above,font=\small] at (4.167,0.620) {$q_2=3q$};
+\draw[force] (12.500,1.25)--(12.500,0.05) node[pos=0,above,font=\small] {$P_2=2ql$};
+\draw[react] (2.083,-0.750)--(2.083,-1.650) node[left,font=\small] {$R=2ql$};
+\draw[react] (6.250,-1.650)--(6.250,-0.750) node[pos=0,left,font=\small] {$R=10ql$};
+\draw[dim] (0.000,-2.3)--(2.083,-2.3) node[midway,fill=white,inner sep=1pt,font=\small] {$L=l$};
+\draw[dim] (2.083,-2.3)--(6.250,-2.3) node[midway,fill=white,inner sep=1pt,font=\small] {$L_1=2l$};
+\draw[dim] (6.250,-2.3)--(12.500,-2.3) node[midway,fill=white,inner sep=1pt,font=\small] {$L_2=3l$};
+\draw[thin] (0.000,-2.4499999999999997)--(0.000,-1.9499999999999997);
+\draw[thin] (2.083,-2.4499999999999997)--(2.083,-1.9499999999999997);
+\draw[thin] (6.250,-2.4499999999999997)--(6.250,-1.9499999999999997);
+\draw[thin] (12.500,-2.4499999999999997)--(12.500,-1.9499999999999997);
+\begin{scope}[yshift=-3.85cm]
+\begin{axis}[epura,y=0.1562cm,at={(0,0)}]
+\addplot[Qc,thick,fill=Qc!10] coordinates {(0.0000,0) (0.0000,0.0000) (0.5000,0.0000) (1.0000,0.0000) (1.0000,0)} \closedcycle;
+\addplot[Qc,thick,fill=Qc!10] coordinates {(1.0000,0) (1.0000,-2.0000) (2.0000,-5.0000) (3.0000,-8.0000) (3.0000,0)} \closedcycle;
+\draw[Qc!55,very thin] (axis cs:1.1325,0)--(axis cs:1.1325,-2.3974);
+\draw[Qc!55,very thin] (axis cs:1.2650,0)--(axis cs:1.2650,-2.7949);
+\draw[Qc!55,very thin] (axis cs:1.3974,0)--(axis cs:1.3974,-3.1923);
+\draw[Qc!55,very thin] (axis cs:1.5299,0)--(axis cs:1.5299,-3.5898);
+\draw[Qc!55,very thin] (axis cs:1.6624,0)--(axis cs:1.6624,-3.9872);
+\draw[Qc!55,very thin] (axis cs:1.7949,0)--(axis cs:1.7949,-4.3846);
+\draw[Qc!55,very thin] (axis cs:1.9274,0)--(axis cs:1.9274,-4.7821);
+\draw[Qc!55,very thin] (axis cs:2.0598,0)--(axis cs:2.0598,-5.1795);
+\draw[Qc!55,very thin] (axis cs:2.1923,0)--(axis cs:2.1923,-5.5770);
+\draw[Qc!55,very thin] (axis cs:2.3248,0)--(axis cs:2.3248,-5.9744);
+\draw[Qc!55,very thin] (axis cs:2.4573,0)--(axis cs:2.4573,-6.3718);
+\draw[Qc!55,very thin] (axis cs:2.5898,0)--(axis cs:2.5898,-6.7693);
+\draw[Qc!55,very thin] (axis cs:2.7222,0)--(axis cs:2.7222,-7.1667);
+\draw[Qc!55,very thin] (axis cs:2.8547,0)--(axis cs:2.8547,-7.5642);
+\draw[Qc!55,very thin] (axis cs:2.9872,0)--(axis cs:2.9872,-7.9616);
+\addplot[Qc,thick,fill=Qc!10] coordinates {(3.0000,0) (3.0000,2.0000) (4.5000,2.0000) (6.0000,2.0000) (6.0000,0)} \closedcycle;
+\draw[Qc!55,very thin] (axis cs:3.1325,0)--(axis cs:3.1325,2.0000);
+\draw[Qc!55,very thin] (axis cs:3.2650,0)--(axis cs:3.2650,2.0000);
+\draw[Qc!55,very thin] (axis cs:3.3974,0)--(axis cs:3.3974,2.0000);
+\draw[Qc!55,very thin] (axis cs:3.5299,0)--(axis cs:3.5299,2.0000);
+\draw[Qc!55,very thin] (axis cs:3.6624,0)--(axis cs:3.6624,2.0000);
+\draw[Qc!55,very thin] (axis cs:3.7949,0)--(axis cs:3.7949,2.0000);
+\draw[Qc!55,very thin] (axis cs:3.9274,0)--(axis cs:3.9274,2.0000);
+\draw[Qc!55,very thin] (axis cs:4.0598,0)--(axis cs:4.0598,2.0000);
+\draw[Qc!55,very thin] (axis cs:4.1923,0)--(axis cs:4.1923,2.0000);
+\draw[Qc!55,very thin] (axis cs:4.3248,0)--(axis cs:4.3248,2.0000);
+\draw[Qc!55,very thin] (axis cs:4.4573,0)--(axis cs:4.4573,2.0000);
+\draw[Qc!55,very thin] (axis cs:4.5898,0)--(axis cs:4.5898,2.0000);
+\draw[Qc!55,very thin] (axis cs:4.7222,0)--(axis cs:4.7222,2.0000);
+\draw[Qc!55,very thin] (axis cs:4.8547,0)--(axis cs:4.8547,2.0000);
+\draw[Qc!55,very thin] (axis cs:4.9872,0)--(axis cs:4.9872,2.0000);
+\draw[Qc!55,very thin] (axis cs:5.1197,0)--(axis cs:5.1197,2.0000);
+\draw[Qc!55,very thin] (axis cs:5.2522,0)--(axis cs:5.2522,2.0000);
+\draw[Qc!55,very thin] (axis cs:5.3846,0)--(axis cs:5.3846,2.0000);
+\draw[Qc!55,very thin] (axis cs:5.5171,0)--(axis cs:5.5171,2.0000);
+\draw[Qc!55,very thin] (axis cs:5.6496,0)--(axis cs:5.6496,2.0000);
+\draw[Qc!55,very thin] (axis cs:5.7821,0)--(axis cs:5.7821,2.0000);
+\draw[Qc!55,very thin] (axis cs:5.9146,0)--(axis cs:5.9146,2.0000);
+\draw[thin] (axis cs:0,0)--(axis cs:6.0000,0);
+\node[Qc,below right,font=\scriptsize,inner sep=1.5pt] at (axis cs:1.0000,-2.0000) {$-2$};
+\node[Qc,below left,font=\scriptsize,inner sep=1.5pt] at (axis cs:3.0000,-8.0000) {$-8$};
+\node[Qc,above right,font=\scriptsize,inner sep=1.5pt] at (axis cs:3.0000,2.0000) {$2$};
+\node[Qc,above left,font=\scriptsize,inner sep=1.5pt] at (axis cs:6.0000,2.0000) {$2$};
+\end{axis}
+\node[font=\small,left] at (-0.25,0) {$Q_y$, $ql$};
+\end{scope}
+\begin{scope}[yshift=-6.75cm]
+\begin{axis}[epura,y=0.2333cm,at={(0,0)}]
+\addplot[Mc,thick,fill=Mc!10] coordinates {(0.0000,0) (0.0000,-4.0000) (0.5000,-4.0000) (1.0000,-4.0000) (1.0000,0)} \closedcycle;
+\draw[Mc!55,very thin] (axis cs:0.1325,0)--(axis cs:0.1325,-4.0000);
+\draw[Mc!55,very thin] (axis cs:0.2650,0)--(axis cs:0.2650,-4.0000);
+\draw[Mc!55,very thin] (axis cs:0.3974,0)--(axis cs:0.3974,-4.0000);
+\draw[Mc!55,very thin] (axis cs:0.5299,0)--(axis cs:0.5299,-4.0000);
+\draw[Mc!55,very thin] (axis cs:0.6624,0)--(axis cs:0.6624,-4.0000);
+\draw[Mc!55,very thin] (axis cs:0.7949,0)--(axis cs:0.7949,-4.0000);
+\draw[Mc!55,very thin] (axis cs:0.9274,0)--(axis cs:0.9274,-4.0000);
+\addplot[Mc,thick,fill=Mc!10] coordinates {(1.0000,0) (1.0000,-4.0000) (1.0500,-3.8963) (1.1000,-3.7850) (1.1500,-3.6662) (1.2000,-3.5400) (1.2500,-3.4062) (1.3000,-3.2650) (1.3500,-3.1162) (1.4000,-2.9600) (1.4500,-2.7963) (1.5000,-2.6250) (1.5500,-2.4463) (1.6000,-2.2600) (1.6500,-2.0663) (1.7000,-1.8650) (1.7500,-1.6562) (1.8000,-1.4400) (1.8500,-1.2163) (1.9000,-0.9850) (1.9500,-0.7462) (2.0000,-0.5000) (2.0500,-0.2462) (2.1000,0.0150) (2.1500,0.2838) (2.2000,0.5600) (2.2500,0.8438) (2.3000,1.1350) (2.3500,1.4338) (2.4000,1.7400) (2.4500,2.0537) (2.5000,2.3750) (2.5500,2.7037) (2.6000,3.0400) (2.6500,3.3838) (2.7000,3.7350) (2.7500,4.0938) (2.8000,4.4600) (2.8500,4.8338) (2.9000,5.2150) (2.9500,5.6037) (3.0000,6.0000) (3.0000,0)} \closedcycle;
+\draw[Mc!55,very thin] (axis cs:1.1325,0)--(axis cs:1.1325,-3.7087);
+\draw[Mc!55,very thin] (axis cs:1.2650,0)--(axis cs:1.2650,-3.3648);
+\draw[Mc!55,very thin] (axis cs:1.3974,0)--(axis cs:1.3974,-2.9682);
+\draw[Mc!55,very thin] (axis cs:1.5299,0)--(axis cs:1.5299,-2.5189);
+\draw[Mc!55,very thin] (axis cs:1.6624,0)--(axis cs:1.6624,-2.0170);
+\draw[Mc!55,very thin] (axis cs:1.7949,0)--(axis cs:1.7949,-1.4625);
+\draw[Mc!55,very thin] (axis cs:1.9274,0)--(axis cs:1.9274,-0.8553);
+\draw[Mc!55,very thin] (axis cs:2.0598,0)--(axis cs:2.0598,-0.1954);
+\draw[Mc!55,very thin] (axis cs:2.1923,0)--(axis cs:2.1923,0.5171);
+\draw[Mc!55,very thin] (axis cs:2.3248,0)--(axis cs:2.3248,1.2822);
+\draw[Mc!55,very thin] (axis cs:2.4573,0)--(axis cs:2.4573,2.1001);
+\draw[Mc!55,very thin] (axis cs:2.5898,0)--(axis cs:2.5898,2.9705);
+\draw[Mc!55,very thin] (axis cs:2.7222,0)--(axis cs:2.7222,3.8936);
+\draw[Mc!55,very thin] (axis cs:2.8547,0)--(axis cs:2.8547,4.8694);
+\draw[Mc!55,very thin] (axis cs:2.9872,0)--(axis cs:2.9872,5.8978);
+\addplot[Mc,thick,fill=Mc!10] coordinates {(3.0000,0) (3.0000,6.0000) (4.5000,3.0000) (6.0000,-0.0000) (6.0000,0)} \closedcycle;
+\draw[Mc!55,very thin] (axis cs:3.1325,0)--(axis cs:3.1325,5.7350);
+\draw[Mc!55,very thin] (axis cs:3.2650,0)--(axis cs:3.2650,5.4701);
+\draw[Mc!55,very thin] (axis cs:3.3974,0)--(axis cs:3.3974,5.2051);
+\draw[Mc!55,very thin] (axis cs:3.5299,0)--(axis cs:3.5299,4.9402);
+\draw[Mc!55,very thin] (axis cs:3.6624,0)--(axis cs:3.6624,4.6752);
+\draw[Mc!55,very thin] (axis cs:3.7949,0)--(axis cs:3.7949,4.4102);
+\draw[Mc!55,very thin] (axis cs:3.9274,0)--(axis cs:3.9274,4.1453);
+\draw[Mc!55,very thin] (axis cs:4.0598,0)--(axis cs:4.0598,3.8803);
+\draw[Mc!55,very thin] (axis cs:4.1923,0)--(axis cs:4.1923,3.6154);
+\draw[Mc!55,very thin] (axis cs:4.3248,0)--(axis cs:4.3248,3.3504);
+\draw[Mc!55,very thin] (axis cs:4.4573,0)--(axis cs:4.4573,3.0854);
+\draw[Mc!55,very thin] (axis cs:4.5898,0)--(axis cs:4.5898,2.8205);
+\draw[Mc!55,very thin] (axis cs:4.7222,0)--(axis cs:4.7222,2.5555);
+\draw[Mc!55,very thin] (axis cs:4.8547,0)--(axis cs:4.8547,2.2906);
+\draw[Mc!55,very thin] (axis cs:4.9872,0)--(axis cs:4.9872,2.0256);
+\draw[Mc!55,very thin] (axis cs:5.1197,0)--(axis cs:5.1197,1.7606);
+\draw[Mc!55,very thin] (axis cs:5.2522,0)--(axis cs:5.2522,1.4957);
+\draw[Mc!55,very thin] (axis cs:5.3846,0)--(axis cs:5.3846,1.2307);
+\draw[Mc!55,very thin] (axis cs:5.5171,0)--(axis cs:5.5171,0.9658);
+\draw[Mc!55,very thin] (axis cs:5.6496,0)--(axis cs:5.6496,0.7008);
+\draw[Mc!55,very thin] (axis cs:5.7821,0)--(axis cs:5.7821,0.4358);
+\draw[Mc!55,very thin] (axis cs:5.9146,0)--(axis cs:5.9146,0.1709);
+\draw[thin] (axis cs:0,0)--(axis cs:6.0000,0);
+\node[Mc,below,font=\scriptsize,inner sep=1.5pt] at (axis cs:0.0000,-4.0000) {$4$};
+\node[Mc,below,font=\scriptsize,inner sep=1.5pt] at (axis cs:1.0000,-4.0000) {$4$};
+\node[Mc,above,font=\scriptsize,inner sep=1.5pt] at (axis cs:3.0000,6.0000) {$-6$};
+\end{axis}
+\node[font=\small,left] at (-0.25,0) {$M_x$, $ql^2$};
+\end{scope}
+\end{tikzpicture}
+\caption{Задача 7: схема с найденными реакциями, эпюры $Q_y$ и $M_x$ (эпюра $M_x$~— на растянутых волокнах)}\end{figure}
+\chk[Проверка эпюр] Скачки $Q_y$ равны сосредоточенным силам и реакциям, скачки $M_x$~— парам сил; на каждом участке $\mathrm{d}M_x/\mathrm{d}x = Q_y$: $\frac{\mathrm d}{\mathrm dx}\bigl(- \frac{3 x^{2}}{2} + x + \frac{9}{2}\bigr) = 1 - 3 x$, $\frac{\mathrm d}{\mathrm dx}\bigl(2 x - 12\bigr) = 2$.
+\answer{$|Q|_{\max} = 8\,ql$, $|M|_{\max} = 6\,ql^2$.}

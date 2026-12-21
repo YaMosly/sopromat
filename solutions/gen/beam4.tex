@@ -1,0 +1,84 @@
+\problem{4}{Однопролётная балка, пара сил на опоре}
+\given{$L=l$, $L_1=2l$, $L_2=3l$; $q_1=2q$, $q_2=3q$, $P_1=-4ql$, $P_2=2ql$, $M=4ql^2$.}
+\par Пара $M$ приложена на левой опоре и действует против часовой стрелки. $P_1=-4ql$: знак «минус» означает, что сила направлена противоположно стрелке на схеме, то есть вверх.
+\head{Опорные реакции}
+\[\textstyle\sum M_A = R_B\cdot3 + 4 + 4\cdot2 = 0\;\Rightarrow\; R_B = -4\,ql;\]
+\[\textstyle\sum M_B = -R_A\cdot3 + 4 - 4\cdot1 = 0\;\Rightarrow\; R_A = 0\,ql.\]
+$A$~— левая опора ($x=0l$), $B$~— правая ($x=3l$).
+\chk $\sum Y = R_A + R_B - (-4) = 0 + (-4) - (-4) = 0$.
+\head{Поперечные силы и изгибающие моменты}
+\begin{center}\small\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}c l l c c@{}}\toprule
+Участок & $Q_y(x)$, $ql$ & $M_x(x)$, $ql^2$ & $Q_y$ на концах & $M_x$ на концах\\\midrule
+$0\le x\le 2$ & $0$ & $-4$ & $0;\ 0$ & $-4;\ -4$\\
+$2\le x\le 3$ & $4$ & $4 x - 12$ & $4;\ 4$ & $-4;\ 0$\\
+\bottomrule\end{tabular}\end{center}
+\begin{figure}[H]\centering\def\U{2.3000}\begin{tikzpicture}
+\draw[line width=1.6pt] (0,0)--(6.900,0);
+\pinsup{0.000}
+\rollsup{6.900}
+\draw[cpl] (0.420,0.25) arc (30:150:0.48);
+\node[acol,font=\small] at (0.000,1.5) {$M=4ql^2$};
+\draw[force] (4.600,0.05)--(4.600,1.25) node[above,font=\small] {$P_1=4ql$};
+\draw[react] (6.900,-0.750)--(6.900,-1.650) node[left,font=\small] {$R=4ql$};
+\draw[dim] (0.000,-2.3)--(4.600,-2.3) node[midway,fill=white,inner sep=1pt,font=\small] {$L_1=2l$};
+\draw[dim] (4.600,-2.3)--(6.900,-2.3) node[midway,fill=white,inner sep=1pt,font=\small] {$L=l$};
+\draw[thin] (0.000,-2.4499999999999997)--(0.000,-1.9499999999999997);
+\draw[thin] (4.600,-2.4499999999999997)--(4.600,-1.9499999999999997);
+\draw[thin] (6.900,-2.4499999999999997)--(6.900,-1.9499999999999997);
+\begin{scope}[yshift=-3.85cm]
+\begin{axis}[epura,y=0.3125cm,at={(0,0)}]
+\addplot[Qc,thick,fill=Qc!10] coordinates {(0.0000,0) (0.0000,0.0000) (1.0000,0.0000) (2.0000,0.0000) (2.0000,0)} \closedcycle;
+\addplot[Qc,thick,fill=Qc!10] coordinates {(2.0000,0) (2.0000,4.0000) (2.5000,4.0000) (3.0000,4.0000) (3.0000,0)} \closedcycle;
+\draw[Qc!55,very thin] (axis cs:2.1200,0)--(axis cs:2.1200,4.0000);
+\draw[Qc!55,very thin] (axis cs:2.2400,0)--(axis cs:2.2400,4.0000);
+\draw[Qc!55,very thin] (axis cs:2.3600,0)--(axis cs:2.3600,4.0000);
+\draw[Qc!55,very thin] (axis cs:2.4800,0)--(axis cs:2.4800,4.0000);
+\draw[Qc!55,very thin] (axis cs:2.6000,0)--(axis cs:2.6000,4.0000);
+\draw[Qc!55,very thin] (axis cs:2.7200,0)--(axis cs:2.7200,4.0000);
+\draw[Qc!55,very thin] (axis cs:2.8400,0)--(axis cs:2.8400,4.0000);
+\draw[Qc!55,very thin] (axis cs:2.9600,0)--(axis cs:2.9600,4.0000);
+\draw[thin] (axis cs:0,0)--(axis cs:3.0000,0);
+\node[Qc,above right,font=\scriptsize,inner sep=1.5pt] at (axis cs:2.0000,4.0000) {$4$};
+\node[Qc,above left,font=\scriptsize,inner sep=1.5pt] at (axis cs:3.0000,4.0000) {$4$};
+\end{axis}
+\node[font=\small,left] at (-0.25,0) {$Q_y$, $ql$};
+\end{scope}
+\begin{scope}[yshift=-6.75cm]
+\begin{axis}[epura,y=0.3500cm,at={(0,0)}]
+\addplot[Mc,thick,fill=Mc!10] coordinates {(0.0000,0) (0.0000,4.0000) (1.0000,4.0000) (2.0000,4.0000) (2.0000,0)} \closedcycle;
+\draw[Mc!55,very thin] (axis cs:0.1200,0)--(axis cs:0.1200,4.0000);
+\draw[Mc!55,very thin] (axis cs:0.2400,0)--(axis cs:0.2400,4.0000);
+\draw[Mc!55,very thin] (axis cs:0.3600,0)--(axis cs:0.3600,4.0000);
+\draw[Mc!55,very thin] (axis cs:0.4800,0)--(axis cs:0.4800,4.0000);
+\draw[Mc!55,very thin] (axis cs:0.6000,0)--(axis cs:0.6000,4.0000);
+\draw[Mc!55,very thin] (axis cs:0.7200,0)--(axis cs:0.7200,4.0000);
+\draw[Mc!55,very thin] (axis cs:0.8400,0)--(axis cs:0.8400,4.0000);
+\draw[Mc!55,very thin] (axis cs:0.9600,0)--(axis cs:0.9600,4.0000);
+\draw[Mc!55,very thin] (axis cs:1.0800,0)--(axis cs:1.0800,4.0000);
+\draw[Mc!55,very thin] (axis cs:1.2000,0)--(axis cs:1.2000,4.0000);
+\draw[Mc!55,very thin] (axis cs:1.3200,0)--(axis cs:1.3200,4.0000);
+\draw[Mc!55,very thin] (axis cs:1.4400,0)--(axis cs:1.4400,4.0000);
+\draw[Mc!55,very thin] (axis cs:1.5600,0)--(axis cs:1.5600,4.0000);
+\draw[Mc!55,very thin] (axis cs:1.6800,0)--(axis cs:1.6800,4.0000);
+\draw[Mc!55,very thin] (axis cs:1.8000,0)--(axis cs:1.8000,4.0000);
+\draw[Mc!55,very thin] (axis cs:1.9200,0)--(axis cs:1.9200,4.0000);
+\addplot[Mc,thick,fill=Mc!10] coordinates {(2.0000,0) (2.0000,4.0000) (2.5000,2.0000) (3.0000,-0.0000) (3.0000,0)} \closedcycle;
+\draw[Mc!55,very thin] (axis cs:2.1200,0)--(axis cs:2.1200,3.5200);
+\draw[Mc!55,very thin] (axis cs:2.2400,0)--(axis cs:2.2400,3.0400);
+\draw[Mc!55,very thin] (axis cs:2.3600,0)--(axis cs:2.3600,2.5600);
+\draw[Mc!55,very thin] (axis cs:2.4800,0)--(axis cs:2.4800,2.0800);
+\draw[Mc!55,very thin] (axis cs:2.6000,0)--(axis cs:2.6000,1.6000);
+\draw[Mc!55,very thin] (axis cs:2.7200,0)--(axis cs:2.7200,1.1200);
+\draw[Mc!55,very thin] (axis cs:2.8400,0)--(axis cs:2.8400,0.6400);
+\draw[Mc!55,very thin] (axis cs:2.9600,0)--(axis cs:2.9600,0.1600);
+\draw[thin] (axis cs:0,0)--(axis cs:3.0000,0);
+\node[Mc,above,font=\scriptsize,inner sep=1.5pt] at (axis cs:0.0000,4.0000) {$-4$};
+\node[Mc,above,font=\scriptsize,inner sep=1.5pt] at (axis cs:2.0000,4.0000) {$-4$};
+\end{axis}
+\node[font=\small,left] at (-0.25,0) {$M_x$, $ql^2$};
+\end{scope}
+\end{tikzpicture}
+\caption{Задача 4: схема с найденными реакциями, эпюры $Q_y$ и $M_x$ (эпюра $M_x$~— на растянутых волокнах)}\end{figure}
+\chk[Проверка эпюр] Скачки $Q_y$ равны сосредоточенным силам и реакциям, скачки $M_x$~— парам сил; на каждом участке $\mathrm{d}M_x/\mathrm{d}x = Q_y$: $\frac{\mathrm d}{\mathrm dx}\bigl(4 x - 12\bigr) = 4$.
+\answer{$|Q|_{\max} = 4\,ql$, $|M|_{\max} = 4\,ql^2$.}
